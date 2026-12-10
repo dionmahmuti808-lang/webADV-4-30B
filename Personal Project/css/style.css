@@ -87,7 +87,7 @@ header {
         rgba(0,0,0,0.78),
         rgba(0,0,0,0.25)
     ),
-    url("images/onlinetaxi1.png");
+    url("../images/onlinetaxi1.png");
 
     background-size: cover;
     background-position: center;
@@ -103,6 +103,11 @@ header {
     font-size: 17px;
     font-weight: bold;
     letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
     margin-bottom: 20px;
 }
 
@@ -266,10 +271,12 @@ header {
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .contact-buttons a:hover {
     background-color: #6e9f29;
+    transform: translateY(-3px);
 }
 
 
@@ -306,6 +313,7 @@ footer p {
     color: #a5d44d;
     text-decoration: none;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .social-links a:hover {
@@ -317,6 +325,11 @@ footer .copyright {
     margin-top: 25px;
 }
 
+footer > a {
+    color: #a5d44d;
+    text-decoration: none;
+}
+
 
 /* =====================================
    SHARED EXTRA PAGE STYLING
@@ -325,7 +338,7 @@ footer .copyright {
 .page-banner {
     background:
         linear-gradient(rgba(20,40,25,0.85), rgba(20,40,25,0.85)),
-        url("images/onlinetaxi1.png");
+        url("../images/onlinetaxi1.png");
 
     background-size: cover;
     background-position: center;
@@ -388,9 +401,16 @@ footer .copyright {
     background: #f5f7f4;
     padding: 18px;
     border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
 }
 
 .about-card img {
+    display: block;
     width: 100%;
     height: 250px;
     object-fit: cover;
@@ -400,10 +420,32 @@ footer .copyright {
 .about-card h3 {
     color: #26352b;
     margin: 15px 0 10px;
+    font-size: 21px;
 }
 
 .about-card p {
     margin-bottom: 20px;
+}
+
+
+/* =====================================
+   RENT A CAR - IMAGE GALLERY
+===================================== */
+
+.photo-grid > img {
+    flex: 1 1 300px;
+    max-width: 450px;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-grid > img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
 }
 
 
@@ -491,11 +533,22 @@ footer .copyright {
     padding: 40px 25px;
     border-radius: 15px;
     margin-top: 30px;
+    text-align: center;
 }
 
 .contact-message .btn {
     display: inline-block;
     margin-top: 20px;
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+a:focus-visible {
+    outline: 3px solid #91c442;
+    outline-offset: 4px;
 }
 
 
@@ -555,13 +608,27 @@ footer .copyright {
         padding: 22px;
     }
 
-    .photo-grid img,
+    .photo-grid > img,
     .contact-photos img {
         width: 100%;
+        max-width: 100%;
         height: 230px;
+    }
+
+    .about-card {
+        flex-basis: 100%;
     }
 
     .extra-page {
         padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

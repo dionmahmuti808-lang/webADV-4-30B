@@ -1,4 +1,3 @@
-
 /* =====================================
    GENERAL SETTINGS
 ===================================== */
@@ -63,7 +62,7 @@ header {
     color: #222;
     font-size: 15px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .nav-links a:hover {
@@ -137,7 +136,7 @@ header {
     border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .main-button,
@@ -202,7 +201,7 @@ header {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .service-card:hover {
@@ -234,6 +233,11 @@ header {
     text-decoration: none;
     color: #83b537;
     font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.service-info a:hover {
+    color: #527b1d;
 }
 
 
@@ -271,7 +275,7 @@ header {
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .contact-buttons a:hover {
@@ -301,23 +305,34 @@ footer p {
     margin-bottom: 15px;
 }
 
+
+/* =====================================
+   SOCIAL MEDIA LINKS
+===================================== */
+
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 25px;
-    margin: 20px 0;
+    align-items: center;
+    gap: 18px;
+    margin: 22px 0;
     flex-wrap: wrap;
 }
 
 .social-links a {
+    display: inline-block;
     color: #a5d44d;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
+    padding: 9px 15px;
+    border-radius: 6px;
+    transition: 0.3s ease;
 }
 
 .social-links a:hover {
     color: white;
+    background-color: #6e9f29;
+    transform: translateY(-3px);
 }
 
 footer .copyright {
@@ -326,8 +341,14 @@ footer .copyright {
 }
 
 footer > a {
+    display: inline-block;
     color: #a5d44d;
     text-decoration: none;
+    transition: 0.3s ease;
+}
+
+footer > a:hover {
+    color: white;
 }
 
 
@@ -597,6 +618,7 @@ a:focus-visible {
     }
 }
 
+
 @media (max-width: 600px) {
 
     .page-banner h1 {
@@ -631,4 +653,342 @@ a:focus-visible {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links a {
+        padding: 8px 12px;
+    }
+}
+
+
+/* =====================================
+   IMAGE TRANSITIONS AND HOVER EFFECTS
+===================================== */
+
+.service-card img,
+.about-card img,
+.photo-grid > img,
+.contact-photos img {
+    transition: transform 0.5s ease;
+}
+
+.service-card,
+.about-card,
+.photo-grid > img,
+.contact-photos {
+    overflow: hidden;
+}
+
+.service-card,
+.about-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card:hover,
+.about-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
+}
+
+.service-card:hover img,
+.about-card:hover img,
+.photo-grid > img:hover,
+.contact-photos img:hover {
+    transform: scale(1.06);
+}
+
+
+/* =====================================
+   ONLINE TAXI PAGE ANIMATION
+===================================== */
+
+.taxi-page > section {
+    animation: taxiFadeIn 0.8s ease both;
+}
+
+.taxi-page > section:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.taxi-page > section:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes taxiFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================
+   RENT A CAR INFORMATION TABLE
+===================================== */
+
+.rental-information {
+    width: 100%;
+    margin: 50px auto;
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.rental-information h2 {
+    color: #26352b;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.rental-information p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+.rental-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.rental-table thead {
+    background-color: #6e9f29;
+    color: white;
+}
+
+.rental-table th {
+    padding: 22px 18px;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.rental-table td {
+    padding: 22px 18px;
+    font-size: 16px;
+    text-align: center;
+    border-bottom: 1px solid #dddddd;
+}
+
+.rental-table tbody tr:nth-child(even) {
+    background-color: #eef4e7;
+}
+
+.rental-table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.rental-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.rental-table tbody tr:hover {
+    background-color: #dcebc9;
+}
+
+.rental-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =====================================
+   ONLINE RENT A CAR SLOGAN
+===================================== */
+
+.online-slogan {
+    color: #6e9f29;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin: 25px 0 35px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================
+   INTERACTIVE RENT A CAR SELECTION
+===================================== */
+
+.car-details {
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.car-details summary {
+    list-style: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.car-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.car-category {
+    display: block;
+    color: #6e9f29;
+    font-weight: bold;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.click-text {
+    display: inline-block;
+    color: #ffffff;
+    background-color: #6e9f29;
+    padding: 9px 16px;
+    border-radius: 20px;
+    margin: 10px 0 15px;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+}
+
+.car-details summary:hover .click-text {
+    background-color: #26352b;
+}
+
+.car-description {
+    padding: 20px;
+    background-color: #eef4e7;
+    border-top: 3px solid #85b936;
+    animation: carReveal 0.4s ease;
+}
+
+.car-description h3 {
+    color: #426c1e;
+    margin-bottom: 12px;
+}
+
+.car-description p {
+    color: #333;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.car-details[open] {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+}
+
+.car-details[open] .click-text {
+    background-color: #26352b;
+}
+
+@keyframes carReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   FINAL MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .rental-information {
+        padding: 25px 15px;
+    }
+
+    .rental-information h2 {
+        font-size: 24px;
+    }
+
+    .rental-table th,
+    .rental-table td {
+        padding: 15px 12px;
+        font-size: 14px;
+    }
+
+    .online-slogan {
+        font-size: 18px;
+    }
+
+    .car-description {
+        padding: 15px;
+    }
+
+    .car-description h3 {
+        font-size: 18px;
+    }
+
+    .car-description p {
+        font-size: 13px;
+    }
+}
+
+
+/* =====================================
+   DISCOVER BUTTON ANIMATIONS
+===================================== */
+
+.about-card .btn {
+    position: relative;
+    transition:
+        background-color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.about-card .btn:hover {
+    background-color: #527b1d;
+    color: white;
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.about-card .btn::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.about-card .btn:hover::after {
+    transform: translateX(5px);
+}
+
+.about-card .btn:active {
+    transform: translateY(-1px) scale(0.98);
 }
